@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Reino dos Bichinhos: um jogo de raciocínio lógico para Android, com desafios progressivos, animais colecionáveis e duelo local.">
+<meta name="theme-color" content="#214b42">
+<title>Reino dos Bichinhos | MestreAlan</title>
+<style>
+:root {
+  --green:#214b42; --dark:#173b33; --cream:#f4f5e5;
+  --paper:#fffdf5; --muted:#52665c; --gold:#ffdb70;
+  --border:#d8dfce;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--dark);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit} a:focus-visible{outline:3px solid #2367b5;outline-offset:4px}
+.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+header{background:var(--green);color:white}
+header .wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;font-family:Georgia,serif;font-size:1.2rem;font-weight:bold;text-decoration:none}
+.brand span{font-size:2rem}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:.9rem}
+nav a{text-decoration:none} nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:56px;padding:80px 0 68px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.08;letter-spacing:-.025em}
+h1{font-size:clamp(2.8rem,7vw,5.2rem);margin-bottom:22px}
+h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:20px}
+h3{font-size:1.25rem;margin-bottom:8px}
+.lead{font-size:1.18rem;color:var(--muted);max-width:560px}
+.platform{font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:14px;background:var(--green);color:white;text-decoration:none;font-weight:700;border:2px solid var(--green)}
+.btn.secondary{background:transparent;color:var(--green)}
+.btn:hover{background:var(--dark);color:white}
+.note{font-size:.9rem;color:var(--muted);margin-top:15px}
+.preview{padding:16px;border:1px solid var(--border);border-radius:24px;background:var(--paper);box-shadow:0 12px 36px #214b4210;max-width:420px;width:100%;margin:auto}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:var(--green);padding:3px;border-radius:12px;overflow:hidden}
+.cell{position:relative;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(1.6rem,4vw,2.8rem);color:#214b42}
+.cell small{position:absolute;top:4px;left:7px;font:700 .72rem system-ui}
+.blue{background:#8ad4f6}.pink{background:#ff9eb0}.yellow{background:#ffdb70}.green{background:#c6e48b}
+.preview figcaption{text-align:center;font-size:.8rem;color:var(--muted);padding-top:12px}
+section{padding:48px 0}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mode{background:var(--paper);border:1px solid var(--border);border-radius:20px;padding:25px}
+.mode p{margin:0;color:var(--muted)}
+.mode .emoji{font-size:2rem;margin-bottom:12px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:25px 0;border-block:1px solid var(--border)}
+.fact{text-align:center}
+.fact strong{display:block;font-family:Georgia,serif;font-size:2.15rem;line-height:1.2}
+.fact span{color:var(--muted);font-size:.9rem}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:42px}
+.rules ol{padding-left:24px;margin:0}
+.rules li{margin-bottom:10px}
+.cta{background:var(--green);color:white;border-radius:24px;padding:36px;margin-bottom:56px}
+.cta p{margin-bottom:0;color:#e5eee6}
+.cta .btn{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.cta .btn:hover{background:#fff1bb}
+footer{border-top:1px solid var(--border);padding:25px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{font-weight:600}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;gap:30px;padding:48px 0}
+ .modes,.rules{grid-template-columns:1fr;gap:16px}
+ .preview{max-width:360px}
+ .fact strong{font-size:1.7rem}
+ .fact span{font-size:.8rem}
+ .cta{padding:25px}
+ nav{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><span aria-hidden="true">🐾</span> Reino dos Bichinhos</a>
+    <nav aria-label="Navegação principal">
+      <a href="#modos">Modos de jogo</a>
+      <a href="#como-jogar">Como jogar</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="titulo">
+    <div>
+      <p class="platform">Android · Quebra-cabeça</p>
+      <h1 id="titulo">Reino dos Bichinhos</h1>
+      <p class="lead">Um reino de cores, lógica e descobertas. Encontre os bichinhos escondidos, explore novos mundos e transforme pequenos desafios em grandes conquistas.</p>
+      <div class="actions">
+        <a class="btn" href="https://mestrealan.itch.io/reino-dos-bichinhos">Baixar no Itch.io</a>
+        <a class="btn secondary" href="https://play.google.com/store/apps/details?id=br.com.reinodosbichinhos">Google Play</a>
+      </div>
+      <p class="note">Disponível para Android. O jogo está em fase de desenvolvimento e teste; o acesso pelo Google Play pode estar restrito aos testadores autorizados.</p>
+    </div>
+    <figure class="preview" aria-label="Ilustração de um tabuleiro de quatro por quatro casas, com quatro gatos em regiões coloridas distintas.">
+      <div class="board" aria-hidden="true">
+        <div class="cell blue"><small>1</small>×</div><div class="cell blue"><small>1</small>🐱</div><div class="cell pink"><small>2</small>×</div><div class="cell pink"><small>2</small>×</div>
+        <div class="cell blue"><small>1</small>×</div><div class="cell blue"><small>1</small>×</div><div class="cell pink"><small>2</small>×</div><div class="cell pink"><small>2</small>🐱</div>
+        <div class="cell yellow"><small>3</small>🐱</div><div class="cell yellow"><small>3</small>×</div><div class="cell green"><small>4</small>×</div><div class="cell green"><small>4</small>×</div>
+        <div class="cell yellow"><small>3</small>×</div><div class="cell yellow"><small>3</small>×</div><div class="cell green"><small>4</small>🐱</div><div class="cell green"><small>4</small>×</div>
+      </div>
+      <figcaption>Ilustração do desafio de lógica.</figcaption>
+    </figure>
+  </section>
+  <div class="facts" aria-label="Conteúdo do jogo">
+    <div class="fact"><strong>200</strong><span>fases de Conquista</span></div>
+    <div class="fact"><strong>20</strong><span>mundos</span></div>
+    <div class="fact"><strong>16×16</strong><span>tabuleiro máximo</span></div>
+  </div>
+  <section id="modos">
+    <h2>Três maneiras de jogar</h2>
+    <div class="modes">
+      <article class="mode"><div class="emoji" aria-hidden="true">🗺️</div><h3>Conquista</h3><p>Avance por mundos de dificuldade crescente, descubra novos bichinhos e colecione estrelas.</p></article>
+      <article class="mode"><div class="emoji" aria-hidden="true">⚔️</div><h3>Duelo</h3><p>Desafie outra pessoa em partidas locais, no mesmo dispositivo. Lógica e estratégia fazem a diferença.</p></article>
+      <article class="mode"><div class="emoji" aria-hidden="true">♾️</div><h3>Infinito</h3><p>Depois de completar a Conquista, continue jogando com desafios gerados proceduralmente e dificuldade progressiva.</p></article>
+    </div>
+  </section>
+  <section id="como-jogar" class="rules">
+    <div>
+      <h2>Como jogar</h2>
+      <p>Observe as regiões coloridas e descubra a posição dos animais usando as regras de cada tabuleiro.</p>
+    </div>
+    <ol>
+      <li>Encontre um bichinho em cada região de cor.</li>
+      <li>Não coloque dois bichinhos na mesma linha ou coluna.</li>
+      <li>Os bichinhos não podem ficar em casas vizinhas, nem pelas diagonais.</li>
+      <li>Use as marcações para eliminar possibilidades e resolver o desafio.</li>
+    </ol>
+  </section>
+  <section class="cta" id="download">
+    <h2>Pronto para explorar o reino?</h2>
+    <p>Experimente o jogo no Android e compartilhe suas sugestões enquanto o Reino dos Bichinhos evolui.</p>
+    <div class="actions"><a class="btn" href="https://mestrealan.itch.io/reino-dos-bichinhos">Jogar no Android</a></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 MestreAlan · Reino dos Bichinhos</span>
+    <span><a href="./privacy-reino.html">Política de privacidade</a> · <a href="https://mestrealan.itch.io/reino-dos-bichinhos">Contato e sugestões</a></span>
+  </div>
+</footer>
+</body>
+</html>
